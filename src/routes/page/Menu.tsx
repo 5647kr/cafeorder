@@ -63,7 +63,7 @@ export default function Menu() {
             {!isLoading && (
               <>
                 {filteredMenus.map((menu) => (
-                  <li>
+                  <li key={menu.id}>
                     <Link to={`/detail/${menu.id}`}>
                       <MenuItem menu={menu} />
                     </Link>

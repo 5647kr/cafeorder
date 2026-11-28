@@ -5,8 +5,8 @@ export function MenuItem({ menu }: { menu: Menus }) {
   return (
     <div className="border border-(--border)">
       {/* 이미지 */}
-      <div className="p-12 flex items-center justify-center">
-        <img src={menu.iconImg} alt={menu.title} />
+      <div className="p-10 flex items-center justify-center">
+        <img src={menu.iconImg} alt={menu.title} className="aspect-square object-contain" />
       </div>
 
       {/* 기본 정보 */}
