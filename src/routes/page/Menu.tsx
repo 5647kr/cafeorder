@@ -7,13 +7,15 @@ import { fetchMenus } from "../../api/fetchData";
 import { MenuItem, MenuSkeleton } from "../../components/MenuItem";
 import useOrderStore from "../../store/useOrderStore";
 import { toast } from "sonner";
+import useCategoryStore from "../../store/useCategoryStore";
+import OrderMenuCard from "../../components/OrderMenuCard";
 
 export default function Menu() {
+  const order = useOrderStore((state) => state.order);
+  const category = useCategoryStore((state) => state.category);
   const [menus, setMenus] = useState<Menus[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<null | string>(null);
-  const [activeCategory, setActiveCategory] = useState("커피");
-  const order = useOrderStore((state) => state.order);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -31,13 +33,7 @@ export default function Menu() {
     fetchData();
   }, [errorMsg]);
 
-  const handleActiveCategory = (value: string) => {
-    setActiveCategory(value);
-  };
-
-  const filteredMenus = menus.filter(
-    (menu) => menu.category === activeCategory,
-  );
+  const filteredMenus = menus.filter((menu) => menu.category === category);
 
   return (
     <>
@@ -46,14 +42,17 @@ export default function Menu() {
           <CircleChevronLeft strokeWidth={1} />
           <span>처음으로</span>
         </Link>
+        <Link to="/cart" className="relative">
+          <span className="absolute -top-1 -right-1 bg-(--accent)  w-4 h-4 rounded-full text-(--bg) text-xs flex justify-center items-center">
+            {order.orderMenu.length}
+          </span>
+          <ShoppingCart />
+        </Link>
       </Header>
 
       <main className="relative">
         {/* 커피, 음료, 디저트 카테고리 */}
-        <Category
-          activeCategory={activeCategory}
-          handleActiveCategory={handleActiveCategory}
-        />
+        <Category />
 
         {/* 제품 목록 */}
         <section className="p-5">
@@ -62,7 +61,7 @@ export default function Menu() {
               <>
                 {Array.from({ length: 10 }).map((_, index) => (
                   <li key={index}>
-                    <MenuSkeleton activeCategory={activeCategory} />
+                    <MenuSkeleton />
                   </li>
                 ))}
               </>
@@ -71,7 +70,7 @@ export default function Menu() {
             {!isLoading && (
               <>
                 {filteredMenus.map((menu) => (
-                  <li>
+                  <li key={menu.id}>
                     <Link to={`/detail/${menu.id}`}>
                       <MenuItem menu={menu} />
                     </Link>
@@ -103,9 +102,13 @@ export default function Menu() {
 
           {/* 선택한 메뉴가 있을 때 */}
           {order.orderMenu.length > 0 && (
-            <ul>
+            <ul className="w-full flex justify-start items-center gap-4">
               {order.orderMenu.map((menu) => (
-                <li key={menu.id}></li>
+                <li key={menu.id}>
+                  <Link to={`/detail/${menu.id}`}>
+                    <OrderMenuCard menu={menu} />
+                  </Link>
+                </li>
               ))}
             </ul>
           )}
