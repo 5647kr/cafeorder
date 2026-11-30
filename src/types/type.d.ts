@@ -46,7 +46,7 @@ interface Options {
   name: string;
   labels: string[];
   prices: number[];
-  icons?: string[];
+  iconImg?: string[];
   require: boolean;
   maxSelect: number;
   default: string;

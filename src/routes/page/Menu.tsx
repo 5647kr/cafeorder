@@ -8,6 +8,7 @@ import { MenuItem, MenuSkeleton } from "../../components/MenuItem";
 import useOrderStore from "../../store/useOrderStore";
 import { toast } from "sonner";
 import useCategoryStore from "../../store/useCategoryStore";
+import OrderMenuCard from "../../components/OrderMenuCard";
 
 export default function Menu() {
   const order = useOrderStore((state) => state.order);
@@ -40,6 +41,12 @@ export default function Menu() {
         <Link to="/" className="flex items-center gap-1">
           <CircleChevronLeft strokeWidth={1} />
           <span>처음으로</span>
+        </Link>
+        <Link to="/cart" className="relative">
+          <span className="absolute -top-1 -right-1 bg-(--accent)  w-4 h-4 rounded-full text-(--bg) text-xs flex justify-center items-center">
+            {order.orderMenu.length}
+          </span>
+          <ShoppingCart />
         </Link>
       </Header>
 
@@ -95,9 +102,13 @@ export default function Menu() {
 
           {/* 선택한 메뉴가 있을 때 */}
           {order.orderMenu.length > 0 && (
-            <ul>
+            <ul className="w-full flex justify-start items-center gap-4">
               {order.orderMenu.map((menu) => (
-                <li key={menu.id}></li>
+                <li key={menu.id}>
+                  <Link to={`/detail/${menu.id}`}>
+                    <OrderMenuCard menu={menu} />
+                  </Link>
+                </li>
               ))}
             </ul>
           )}

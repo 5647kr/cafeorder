@@ -137,7 +137,7 @@ export default function Detail() {
       handleOrderMenu(orderMenu);
       setSelectedOpt(initOpt);
 
-      toast.success(`${menu.title}이(가) 담겼습니다.`)
+      toast.success(`${menu.title}이(가) 담겼습니다.`);
     }
   };
 
@@ -233,6 +233,13 @@ export default function Detail() {
                               )
                             }
                             className={`border border-(--border) rounded-md w-full py-2 px-4 ${targetOpt?.value.includes(label) ? "bg-(--accent) text-(--text)" : "bg-(--bg) text-(--text-sub)"}`}>
+                            {option.iconImg && (
+                              <img
+                                src={option.iconImg[index]}
+                                alt={option.labels[index]}
+                                className="w-10 mx-auto"
+                              />
+                            )}
                             <p>{label}</p>
                             {option.prices && (
                               <span>+{option.prices?.[index]}</span>

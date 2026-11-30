@@ -217,7 +217,7 @@ const items = [
     description:
       "든든하게 즐기는 한 끼! 신선한 재료를 가득 담아 맛과 영양을 동시에 챙겼어요.",
     price: 4100,
-    iconImg: "/public/waffle.png",
+    iconImg: "/public/sandwich.png",
     optionIds: [10, 11],
   },
   {
@@ -227,7 +227,7 @@ const items = [
     description:
       "진한 초콜릿의 달콤함과 묵직하고 촉촉한 식감이 어우러진 한 조각의 달콤한 행복을 만나보세요.",
     price: 3500,
-    iconImg: "/public/waffle.png",
+    iconImg: "/public/chocoBrownie.png",
     optionIds: [13, 12],
   },
   {
@@ -237,7 +237,7 @@ const items = [
     description:
       "부드럽고 진한 크림치즈의 풍미와 달콤한 여운이 입안 가득 퍼지는 클래식한 치즈케이크입니다.",
     price: 4500,
-    iconImg: "/public/waffle.png",
+    iconImg: "/public/cheesecake.png",
     optionIds: [12],
   },
   {
@@ -247,7 +247,7 @@ const items = [
     description:
       "겹겹이 쌓인 결이 바삭하게 부서지고 속은 부드럽고 고소한 버터 향이 가득한 크루아상입니다.",
     price: 3000,
-    iconImg: "/public/waffle.png",
+    iconImg: "/public/croissant.png",
     optionIds: [13, 10],
   },
 ];
@@ -273,6 +273,7 @@ const options = [
     // 단일 선택
     maxSelect: 1,
     default: "Regular",
+    iconImg: ["/public/regularCup.png", "/public/largeCup.png"],
   },
   {
     id: 3,
@@ -319,7 +320,6 @@ const options = [
     name: "시럽 추가",
     labels: ["바닐라", "헤이즐넛", "카라멜"],
     prices: [500, 500, 500],
-    icons: ["/public/hot.png", "/public/ice.png"],
     require: false,
     // 다중 선택
     maxSelect: 3,
@@ -330,7 +330,6 @@ const options = [
     name: "휘핑 크림",
     labels: ["추가 안함", "추가"],
     prices: [0, 500],
-    icons: ["/public/hot.png"],
     require: false,
     // 단일 선택
     maxSelect: 1,
@@ -341,7 +340,6 @@ const options = [
     name: "속재료",
     labels: ["팥", "슈크림", "고구마"],
     prices: [0, 0, 0],
-    icons: ["/public/hot.png", "/public/hot.png", "/public/hot.png"],
     require: true,
     // 단일 선택
     maxSelect: 1,
@@ -366,6 +364,14 @@ const options = [
     // 다중 선택
     maxSelect: 3,
     default: "",
+    iconImg: [
+      "/public/cheese.png",
+      "/public/lettuce.png",
+      "/public/egg.png",
+      "/public/tomato.png",
+      "/public/pineapple.png",
+      "/public/bacon.png",
+    ],
   },
   {
     id: 12,

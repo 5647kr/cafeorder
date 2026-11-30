@@ -4,6 +4,9 @@ import { createJSONStorage, persist } from "zustand/middleware";
 interface UseOrderStore {
   order: Order;
   handleOrder: (name: string, value: string) => void;
+  handleRemoveMenu: (id: number) => void;
+  handleIncreaseAmount: (id: number) => void;
+  handleDecreaseAmount: (id: number) => void;
   handleOrderMenu: (value: OrderMenu) => void;
   orderClear: () => void;
 }
@@ -31,6 +34,37 @@ const useOrderStore = create<UseOrderStore>()(
             orderMenu: [...state.order.orderMenu, value],
           },
         })),
+
+      handleRemoveMenu: (id) => {
+        set((state) => ({
+          order: {
+            ...state.order,
+            orderMenu: state.order.orderMenu.filter((menu) => menu.id !== id),
+          },
+        }));
+      },
+
+      handleIncreaseAmount: (id) => {
+        set((state) => ({
+          order: {
+            ...state.order,
+            orderMenu: state.order.orderMenu.map((menu) =>
+              menu.id === id ? { ...menu, amount: menu.amount + 1 } : menu,
+            ),
+          },
+        }));
+      },
+
+      handleDecreaseAmount: (id) => {
+        set((state) => ({
+          order: {
+            ...state.order,
+            orderMenu: state.order.orderMenu.map((menu) =>
+              menu.id === id ? { ...menu, amount: menu.amount - 1 } : menu,
+            ),
+          },
+        }));
+      },
 
       orderClear: () =>
         set({
